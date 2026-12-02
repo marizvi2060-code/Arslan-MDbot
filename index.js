@@ -47,18 +47,16 @@ const Crypto = require('crypto')
 const path = require('path')
 const prefix = config.PREFIX
 
-const ownerNumber = ['923096287432']
+const ownerNumber = ['923134466432']
 
 //===================SESSION-AUTH============================
 if (!fs.existsSync(__dirname + '/auth_info_baileys/creds.json')) {
 if(!config.SESSION_ID) return console.log('Please add your session to SESSION_ID env !!')
 const sessdata = config.SESSION_ID
-const filer = File.fromURL(`https://mega.nz/file/${sessdata}`)
-filer.download((err, data) => {
-if(err) throw err
-fs.writeFile(__dirname + '/auth_info_baileys/creds.json', data, () => {
-console.log("SESSION DOWNLOADED COMPLETED ✅")
-})})}
+fs.mkdirSync(__dirname + '/auth_info_baileys', { recursive: true })
+fs.writeFileSync(__dirname + '/auth_info_baileys/creds.json', Buffer.from(sessdata, 'base64'))
+console.log("SESSION LOADED ✅")
+}
 
 const express = require("express");
 const app = express();
